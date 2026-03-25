@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday ❤️</title>
+    <!-- Google Fonts for Modern 2025 Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-color: #0c0a09;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --primary-gradient: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Animated Aurora Background */
+        .aurora-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .aurora {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.5;
+            animation: float 20s infinite alternate ease-in-out;
+        }
+
+        .aurora.pink {
+            background: rgba(255, 65, 108, 0.6);
+            width: 50vw;
+            height: 50vw;
+            top: -10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .aurora.purple {
+            background: rgba(138, 43, 226, 0.5);
+            width: 60vw;
+            height: 60vw;
+            bottom: -20%;
+            right: -10%;
+            animation-delay: -5s;
+        }
+
+        .aurora.blue {
+            background: rgba(0, 191, 255, 0.4);
+            width: 45vw;
+            height: 45vw;
+            top: 30%;
+            left: 30%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(10vw, 15vh) scale(1.1); }
+            100% { transform: translate(-10vw, 5vh) scale(0.9); }
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bg-heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 65, 108, 0.2);
+            font-size: 24px;
+            animation: rise 15s infinite linear;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-110vh) rotate(360deg) scale(1.5); opacity: 0; }
+        }
+
+        /* Glassmorphism Main Card */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            z-index: 10;
+            position: relative;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Step Transitions */
+        .step {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            width: 100%;
+        }
+
+        .step.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        
+        p {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+        }
+
+        button {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            outline: none;
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        button.primary {
+            background: var(--primary-gradient);
+            border: none;
+            box-shadow: 0 0 15px rgba(255, 65, 108, 0.4);
+        }
+
+        button.primary:hover {
+            box-shadow: 0 0 25px rgba(255, 65, 108, 0.7);
+        }
+
+        .runaway-btn {
+            position: relative;
+            transition: top 0.2s, left 0.2s;
+        }
+
+        /* Loading Bar */
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--primary-gradient);
+            border-radius: 10px;
+            transition: width 0.1s linear;
+        }
+
+        .error-msg {
+            color: #ff4b2b;
+            font-weight: 600;
+            display: none;
+            margin-bottom: 20px;
+        }
+
+        /* Photo Placeholders for Images */
+        .photo-placeholder {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: linear-gradient(45deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Music Player UI */
+        .music-player {
+            width: 100%;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .vinyl {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: conic-gradient(#111, #333, #111, #333, #111);
+            margin: 0 auto 15px;
+            border: 3px solid rgba(255,65,108,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 20px rgba(255,65,108,0.3);
+        }
+
+        .vinyl.spin {
+            animation: spinVinyl 3s linear infinite;
+        }
+
+        .vinyl-center {
+            width: 30px;
+            height: 30px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            border: 4px solid #0c0a09;
+        }
+
+        @keyframes spinVinyl { 100% { transform: rotate(360deg); } }
+
+        .track-info h2 { font-size: 18px; margin-bottom: 5px; }
+        .track-info p { font-size: 14px; margin-bottom: 10px; color: #ff416c; }
+
+        .music-bar-bg {
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 2px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .music-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+            transition: width 0.1s linear;
+        }
+
+        /* Slideshow */
+        .slideshow {
+            width: 100%;
+            aspect-ratio: 4/5;
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide.active { opacity: 1; }
+
+        /* Adorable Slide UI */
+        .cute-box {
+            font-size: 60px;
+            animation: floatUpDown 3s ease-in-out infinite;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255,65,108,0.5);
+        }
+
+        @keyframes floatUpDown {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.1); }
+        }
+
+        /* Collage Section */
+        .collage-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 320px;
+            margin-bottom: 25px;
+        }
+
+        .collage-pic {
+            width: 100%;
+            aspect-ratio: 1;
+            background: rgba(255,255,255,0.03);
+            border: 2px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .collage-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Slight tilts for collage effect */
+        .collage-pic:nth-child(1) { transform: rotate(-3deg); }
+        .collage-pic:nth-child(2) { transform: rotate(4deg); }
+        .collage-pic:nth-child(3) { transform: rotate(2deg); }
+        .collage-pic:nth-child(4) { transform: rotate(-4deg); }
+
+        /* FINAL MESSAGE BOX FORMATTING */
+        .message-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            max-height: 250px;
+            width: 100%;
+            overflow-y: auto;
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.2);
+            user-select: text; 
+        }
+
+        .message-box::-webkit-scrollbar { width: 6px; }
+        .message-box::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 10px; }
+        .message-box::-webkit-scrollbar-thumb { background: rgba(255, 65, 108, 0.5); border-radius: 10px; }
+
+        /* Floating Emoji Overlay */
+        .floating-emoji {
+            position: fixed;
+            font-size: 30px;
+            animation: floatUp 3s ease-out forwards;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+
+        #final-message {
+            display: none;
+            font-size: 32px;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Wrong answer shake */
+        .shake {
+            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .glass-card { padding: 30px 20px; width: 95%; }
+            h1 { font-size: 22px; }
+            button { padding: 10px 20px; font-size: 14px; }
+            .message-box { font-size: 14px; max-height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- This is your hidden audio file! -->
+    <audio id="myAudio" src="images/song.mp3" loop></audio>
+
+    <!-- Aurora Background -->
+    <div class="aurora-container">
+        <div class="aurora pink"></div>
+        <div class="aurora purple"></div>
+        <div class="aurora blue"></div>
+    </div>
+
+    <!-- Floating Hearts -->
+    <div class="hearts-container" id="hearts-bg"></div>
+
+    <!-- Main Content Card -->
+    <div class="glass-card">
+        
+        <!-- Step 1: Welcome -->
+        <div class="step active" id="step-1">
+            <h1>⚠️ WARNING</h1>
+            <p>This website may contain bad jokes and one highly annoying boyfriend.</p>
+            <div class="btn-group">
+                <button class="primary" onclick="nextStep(2)">I Accept</button>
+                <button class="runaway-btn" id="runaway-1">Leave</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Confirmation -->
+        <div class="step" id="step-2">
+            <h1>Are you sure?</h1>
+            <p>There's no turning back after this point...</p>
+            <div class="btn-group">
+                <button class="primary" onclick="nextStep(3)">YES, let's go</button>
+                <button class="runaway-btn" id="runaway-2">NO, save me</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Fake Loading -->
+        <div class="step" id="step-3">
+            <h1>Analyzing target...</h1>
+            <p id="loading-text">Loading cuteness data: <span id="progress-val">0</span>%</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p class="error-msg" id="error-msg">ERROR: Too much cuteness detected! System overload.</p>
+            <button class="primary" id="btn-step-3" style="display: none;" onclick="nextStep(4)">Proceed Anyway</button>
+        </div>
+
+        <!-- Step 4: Quiz -->
+        <div class="step" id="step-4">
+            <h1>Quick Security Question</h1>
+            <p>What is the absolute best thing in your life right now?</p>
+            <div class="btn-group" style="flex-direction: column; gap: 10px; width: 100%;">
+                <button onclick="wrongAnswer(this)">Food</button>
+                <button onclick="wrongAnswer(this)">Sleep</button>
+                <button class="primary" onclick="nextStep(5)">Me, obviously 💁‍♂️</button>
+            </div>
+        </div>
+
+        <!-- Step 5: Photo 1 -->
+        <div class="step" id="step-5">
+            <div class="photo-placeholder">
+                <img src="images/photo1.jpg" alt="Memory 1">
+            </div>
+            <p>Photographic evidence that you actually tolerate me.</p>
+            <button class="primary" onclick="nextStep(6)">Next</button>
+        </div>
+
+        <!-- Step 6: Photo 2 -->
+        <div class="step" id="step-6">
+            <div class="photo-placeholder">
+                <img src="images/photo2.jpg" alt="Memory 2">
+            </div>
+            <p>Still clicking next? Your patience is truly impressive.</p>
+            <button class="primary" onclick="nextStep(7)">Next</button>
+        </div>
+
+        <!-- Step 7: Fake Ending -->
+        <div class="step" id="step-7">
+            <h1>Congratulations! 🎉</h1>
+            <p>You have reached the end of the website. Goodbye.</p>
+            <button class="primary" id="fake-close-btn" onclick="fakeEnding()">Close Website</button>
+            <p id="just-kidding" style="display: none; margin-top: 20px; font-weight: bold; color: #ff416c;">Just kidding... wait for it.</p>
+        </div>
+
+        <!-- Step 8: Transition to Music -->
+        <div class="step" id="step-8">
+            <h1 class="highlight">Okay, okay...</h1>
+            <p>Jokes aside. Now let's set the mood before we continue... 🎵</p>
+            <button class="primary" onclick="nextStep(9); startMusicPlayer();">Set the vibe</button>
+        </div>
+
+        <!-- Step 9: Music Player Slide -->
+        <div class="step" id="step-9">
+            <h1>Our Vibe</h1>
+            <div class="music-player">
+                <div class="vinyl spin" id="vinyl-disc">
+                    <div class="vinyl-center"></div>
+                </div>
+                <div class="track-info">
+                    <h2>Our Song</h2>
+                    <p>Playing just for you ❤️</p>
+                </div>
+                <div class="music-bar-bg">
+                    <div class="music-bar-fill" id="music-progress"></div>
+                </div>
+                <p style="font-size: 12px; margin-bottom: 0;">▶ Playing soft romantic music...</p>
+            </div>
+            <button class="primary" id="music-next-btn" style="opacity: 0.5; pointer-events: none;" onclick="nextStep(10); startSlideshow();">Listening...</button>
+        </div>
+
+        <!-- Step 10: Emotional Slideshow -->
+        <div class="step" id="step-10">
+            <div class="slideshow">
+                <div class="slide active"><img src="images/slide1.jpg" alt="Slide 1"></div>
+                <div class="slide"><img src="images/slide2.jpg" alt="Slide 2"></div>
+                <div class="slide"><img src="images/slide3.jpg" alt="Slide 3"></div>
+            </div>
+            <p>Every single moment with you is my favorite.</p>
+            <button class="primary" onclick="nextStep(11)">Next</button>
+        </div>
+
+        <!-- Step 11: Adorable Slide -->
+        <div class="step" id="step-11">
+            <div class="cute-box">🥺🧸💖</div>
+            <h1 class="highlight">Cuteness Warning</h1>
+            <p>Take a brief second to appreciate how incredibly adorable you are. Like, seriously. It's almost illegal.</p>
+            <div class="btn-group" style="flex-direction: column; gap: 10px;">
+                <button class="primary" id="hug-btn" onclick="sendVirtualKiss()">Receive Virtual Kisses 😘</button>
+                <button id="finale-btn" style="display: none; border-color: #ff416c; color: #ff416c;" onclick="nextStep(12)">Next ✨</button>
+            </div>
+        </div>
+
+        <!-- Step 12: Compliment Slide -->
+        <div class="step" id="step-12">
+            <h1>Just a quick fact... 💅</h1>
+            <p>Can we take a moment to acknowledge how ridiculously beautiful and elegant you are? It's actually completely unfair to everyone else.</p>
+            <button class="primary" onclick="nextStep(13)">I know, right? 💁‍♀️</button>
+        </div>
+
+        <!-- Step 13: Teasing Quiz 2 -->
+        <div class="step" id="step-13">
+            <h1>Your Turn</h1>
+            <p>Since I'm out here complimenting you, let's be honest: How much do you love me?</p>
+            <div class="btn-group" style="flex-direction: column; gap: 10px; width: 100%;">
+                <button onclick="wrongAnswer(this)">Just a bit 🤏</button>
+                <button onclick="wrongAnswer(this)">You're tolerable 🙄</button>
+                <button onclick="wrongAnswer(this)">More than food (lies) 🍕</button>
+                <button class="primary" onclick="nextStep(14)">I am completely obsessed with you 🥺</button>
+            </div>
+        </div>
+
+        <!-- Step 14: Collage Slide -->
+        <div class="step" id="step-14">
+            <h1 class="highlight">The "Us" Collage 📸</h1>
+            <p style="margin-bottom: 15px;">Okay, I promise this is the last photo evidence.</p>
+            <div class="collage-container">
+                <div class="collage-pic"><img src="images/collage1.jpg" alt="Collage 1"></div>
+                <div class="collage-pic"><img src="images/collage2.jpg" alt="Collage 2"></div>
+                <div class="collage-pic"><img src="images/collage3.jpg" alt="Collage 3"></div>
+                <div class="collage-pic"><img src="images/collage4.jpg" alt="Collage 4"></div>
+            </div>
+            <button class="primary" onclick="nextStep(15)">Proceed to Finale 🎬</button>
+        </div>
+
+        <!-- Step 15: Final Message -->
+        <div class="step" id="step-15">
+            <h1>To my favorite person,</h1>
+            
+            <!-- BEAUTIFUL SCROLLABLE MESSAGE BOX -->
+            <div class="message-box">
+                <!-- YOU CAN EDIT THIS TEXT SAFELY -->
+                Happy birthday! Thank you for being the most amazing part of my life. I love you more than words can say, and definitely more than I love annoying you (which is saying a lot). Have the best day ever, babe! ❤️
+            </div>
+
+            <button class="primary" id="celebrate-btn" onclick="celebrate()">Celebrate 🎂</button>
+            <div id="final-message">Happy Birthday ❤️</div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Navigation Logic ---
+        function nextStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(el => {
+                el.classList.remove('active');
+            });
+            setTimeout(() => {
+                document.getElementById(`step-${stepNumber}`).classList.add('active');
+                if (stepNumber === 3) startLoading();
+            }, 50); 
+        }
+
+        // --- Runaway Buttons Logic ---
+        function setupRunawayButton(btnId) {
+            const btn = document.getElementById(btnId);
+            const moveButton = () => {
+                btn.style.position = 'fixed';
+                
+                const btnWidth = btn.offsetWidth;
+                const btnHeight = btn.offsetHeight;
+                const maxX = window.innerWidth - btnWidth - 20;
+                const maxY = window.innerHeight - btnHeight - 20;
+                
+                const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+                const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+                
+                btn.style.left = randomX + 'px';
+                btn.style.top = randomY + 'px';
+            };
+
+            btn.addEventListener('mouseover', moveButton);
+            btn.addEventListener('touchstart', moveButton); 
+        }
+
+        setupRunawayButton('runaway-1');
+        setupRunawayButton('runaway-2');
+
+        // --- Loading Screen Logic (Step 3) ---
+        function startLoading() {
+            let progress = 0;
+            const bar = document.getElementById('progress-bar');
+            const val = document.getElementById('progress-val');
+            const errorMsg = document.getElementById('error-msg');
+            const nextBtn = document.getElementById('btn-step-3');
+
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 5) + 1;
+                if (progress >= 99) {
+                    progress = 99;
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        errorMsg.style.display = 'block';
+                        nextBtn.style.display = 'block';
+                        document.getElementById('loading-text').style.display = 'none';
+                    }, 500);
+                }
+                bar.style.width = progress + '%';
+                val.innerText = progress;
+            }, 100);
+        }
+
+        // --- Quiz Wrong Answer ---
+        function wrongAnswer(btn) {
+            btn.innerText = "Wrong! Try again ❌";
+            btn.classList.add('shake');
+            setTimeout(() => btn.classList.remove('shake'), 400);
+        }
+
+        // --- Fake Ending Logic (Step 7) ---
+        function fakeEnding() {
+            document.getElementById('fake-close-btn').style.display = 'none';
+            document.getElementById('just-kidding').style.display = 'block';
+            setTimeout(() => {
+                nextStep(8);
+            }, 2500);
+        }
+
+        // --- Music Player Logic (Step 9) ---
+        function startMusicPlayer() {
+            let progress = 0;
+            const bar = document.getElementById('music-progress');
+            const nextBtn = document.getElementById('music-next-btn');
+            
+            // This plays your song.mp3 file!
+            const audio = document.getElementById('myAudio');
+            audio.volume = 0.5; // Starts at 50% volume so it doesn't blast
+            audio.play().catch(error => console.log("Audio play failed - browser might have blocked it"));
+            
+            // Simulate the visual progress bar filling up
+            const interval = setInterval(() => {
+                progress += 2; 
+                bar.style.width = progress + '%';
+                
+                if(progress >= 100) {
+                    clearInterval(interval);
+                    nextBtn.style.opacity = "1";
+                    nextBtn.style.pointerEvents = "auto";
+                    nextBtn.innerText = "Show me memories";
+                    // Note: We don't pause the vinyl so it keeps spinning while the song plays in the background!
+                }
+            }, 100);
+        }
+
+        // --- Slideshow Logic (Step 10) ---
+        let slideInterval;
+        function startSlideshow() {
+            let currentSlide = 0;
+            const slides = document.querySelectorAll('.slide');
+            
+            slideInterval = setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 2500);
+        }
+
+        // --- Adorable Slide Kiss Logic (Step 11) ---
+        function sendVirtualKiss() {
+            const btn = document.getElementById('hug-btn');
+            btn.innerText = "Kisses sent! 🥰";
+            btn.style.pointerEvents = "none";
+            
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => createFloatingEmoji('💋'), i * 150);
+                setTimeout(() => createFloatingEmoji('💖'), i * 200);
+            }
+
+            setTimeout(() => {
+                document.getElementById('finale-btn').style.display = 'block';
+            }, 1500);
+        }
+
+        // --- Final Celebration (Step 15) ---
+        function celebrate() {
+            document.getElementById('celebrate-btn').style.display = 'none';
+            document.getElementById('final-message').style.display = 'block';
+
+            var duration = 3000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff416c', '#ff4b2b', '#ffffff']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff416c', '#ff4b2b', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            const emojis = ['❤️', '💖', '✨', '🎂', '🥰'];
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    createFloatingEmoji(emojis[Math.floor(Math.random() * emojis.length)]);
+                }, i * 100);
+            }
+        }
+
+        function createFloatingEmoji(emojiChar) {
+            const emoji = document.createElement('div');
+            emoji.classList.add('floating-emoji');
+            emoji.innerText = emojiChar;
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.bottom = '-50px';
+            document.body.appendChild(emoji);
+
+            setTimeout(() => emoji.remove(), 3000);
+        }
+
+        // --- Background Floating Hearts Generation ---
+        function initBackgroundHearts() {
+            const container = document.getElementById('hearts-bg');
+            const heartSymbols = ['🤍', '🩷', '❤️'];
+            
+            for (let i = 0; i < 15; i++) {
+                let heart = document.createElement('div');
+                heart.classList.add('bg-heart');
+                heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                heart.style.animationDelay = (Math.random() * 10) + 's';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        window.onload = initBackgroundHearts;
+
+    </script>
+</body>
+</html>
